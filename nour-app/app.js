@@ -64,11 +64,17 @@ function teach(){
  $('#tg').onclick=()=>{const u=$('#tu').value.trim(),n=$('#tn').value.trim(),t=$('#tt').value.trim(),o=$('#to');o.style.display='block';
   if(!n||!t||!/^https:\/\//.test(u)||!$('#tc').checked){o.textContent='أكمل كل الخانات (الرابط يبدأ بـ https) وأكّد الموافقة.';return}
   o.textContent=JSON.stringify({teacher:{name:n},video:{lesson:$('#tl').value,title:t,url:u},consent:true},null,1)}}
+function pitch(){
+ const g='e3',ls=all(g);
+ app.innerHTML=`<div style="background:linear-gradient(135deg,#0f766e,#14b8a6);color:#fff;border-radius:18px;padding:18px;margin-bottom:12px"><h1 style="margin:0 0 6px;color:#fff">منصة نور · ${GN[g]}</h1><p style="font-size:15px;line-height:1.7">كل وحدة وكل درس في كتاب الوزارة، مرتبة على الموبايل. <b>مكان شرحك جاهز تحت كل درس.</b></p><p style="font-size:13px;opacity:.9;margin-top:6px">${ls.length} درسًا في ${subjs(g).length} مواد · الفصل الأول</p></div>
+ <div class="card"><h3>🎬 شروحات المدرسين · مثال على شكل الدرس</h3><p class="m" style="margin:6px 0">الدرس: ${subjs(g).find(s=>s.id=='e3ma').units[1].l[0][0]}</p><div class="empty" style="padding:26px 12px"><div style="font-size:34px">🎥</div>هنا يظهر فيديو شرحك<br>وتحته اسمك، ويقدر الطالب يبدّل بينك وبين مدرس آخر</div></div>
+ <div class="note">هذا عرض توضيحي. لا يوجد فيه أي مدرس أو فيديو، ولن يُنشر شيء باسمك إلا بموافقتك الكتابية ومراجعتك.</div>
+ <h2>خريطة الكتب كاملة</h2>`+subjs(g).map(s=>`<div class="card"><h3>${s.icon} ${s.name}</h3>`+s.units.map(u=>`<p style="margin-top:8px;font-weight:800;font-size:14px;color:var(--p)">${u.t}</p><p class="m" style="line-height:1.8">${u.l.map(x=>x[0].replace(/^(الدرس [^:]*: |Lesson \d: )/,'')).join(' · ')}</p>`).join('')+`</div>`).join('')+`<a class="btn" href="#/g/${g}">افتح الصف كما يراه الطالب</a><div class="note" style="margin-top:12px">المصدر: كتب وزارة التربية والتعليم والتعليم الفني (فهارس الكتب). المنصة تربط بالكتاب الرسمي ولا تنسخ صفحاته.</div>`}
 function doSearch(v){v=v.trim();if(!v){route();return}
  const r=all().filter(x=>(x.l[0]+x.u.t+x.s.name).includes(v)).slice(0,40);
  app.innerHTML=`<h1>نتائج "${v.replace(/</g,'')}"</h1>`+(r.map(x=>`<a class="card" href="#/l/${x.id}" onclick="$('#q').value=''"><h3>${x.l[0]}</h3><p class="m">${x.s.name} · ${x.u.t}</p></a>`).join('')||'<div class="empty">لا نتائج</div>')}
 function route(){const h=location.hash.replace(/^#\/?/,'').split('/');const k=h[0]||'';
  document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.dataset.n==(k==''||k=='g'||k=='s'||k=='l'?'home':k)));
- ({'':home,g:()=>grade(h[1]),teach,s:()=>subj(h[1]),l:()=>lesson(h.slice(1).join('/')),me,plan,about}[k]||home)();scrollTo(0,0)}
+ ({'':home,pitch,g:()=>grade(h[1]),teach,s:()=>subj(h[1]),l:()=>lesson(h.slice(1).join('/')),me,plan,about}[k]||home)();scrollTo(0,0)}
 addEventListener('hashchange',route);route();
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
