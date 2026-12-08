@@ -52,6 +52,7 @@ window.NOUR_SHEET={
   }
   function cached(){try{return JSON.parse(localStorage.getItem(CACHE))}catch(e){return null}}
   window.NOUR_LOAD=function(cb){
+    window.__nourHooked=1;
     var c=cached();
     if(c&&c.data&&apply(c.data)&&cb)cb();
     if(typeof fetch!=='function')return;
@@ -91,4 +92,20 @@ window.NOUR_SHEET={
       }
     }).catch(function(){});
   };
+})();
+
+// TEMP (fallback, remove when app.js lands the NOUR_LOAD/NOUR_BRAND hook):
+// loads the sheet and re-renders the current view once, at most one time.
+(function(){
+  var n=0;
+  function go(){
+    if(window.__nourHooked)return;
+    if(typeof window.route!=='function'){ if(n++<25) return setTimeout(go,120); return; }
+    window.NOUR_LOAD(function(){
+      if(window.__nourRerendered)return;
+      window.__nourRerendered=1;
+      try{window.route()}catch(e){}
+    });
+  }
+  setTimeout(go,200);
 })();
