@@ -80,3 +80,5 @@ function route(){const h=location.hash.replace(/^#\/?/,'').split('/');const k=h[
  ({'':home,pitch,g:()=>grade(h[1]),teach,s:()=>subj(h[1]),l:()=>lesson(h.slice(1).join('/')),me,plan,about}[k]||home)();scrollTo(0,0)}
 addEventListener('hashchange',route);route();
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+if(window.NOUR_LOAD)window.NOUR_LOAD(function(){route()});
+if(window.NOUR_BRAND)window.NOUR_BRAND(new URLSearchParams(location.search).get('b'));
